@@ -337,98 +337,7 @@ Log authorized break transformations separately from wording changes. Quantity a
 
 ### Paragraph marks and forced line breaks
 
-Show hidden characters. Tell paragraph boundaries from forced breaks inside a paragraph, and look for systematic problems such as a paragraph mark after every line pasted from a PDF. Judge from meaning, punctuation, indentation, original-layout evidence and styles together, never from screen line endings alone.
-
-For ordinary manuscript cleanup, count the breaks proposed for replacement across the whole task scope, not per page or batch. Structured-source restructuring instead follows the authorization rule above:
-
-- **1–3 breaks:** they may be intentional. Ask first, listing all locations and proposed repairs together.
-- **4 or more with a clear error pattern and intended structure:** repair within the authorized scope and report the count.
-- **Many with ambiguous meaning:** quantity does not prove an error; ask about the ambiguous ones and repair only the clear ones.
-- Keep meaningful breaks in poetry, addresses, signatures, lists, captions, tables, dialogue and headings. Break repair never rewrites, reorders or merges real paragraphs.
-
-## 6. Recompose and refine spacing
-
-### Aesthetic composition — Aesthetic branch only
-
-Apply this subsection only when the user has selected the Aesthetic branch. Shared typography, approved specifications and the verification workflow still apply. Settle composition before the local spacing rescue pass.
-
-#### Visual direction
-
-Both text-only and illustrated books are valid. Do not introduce images merely because a template contains image frames.
-
-For illustrated work, ask whether the user has references or wants layout recommendations, if that has not already been answered. Establish the visual direction before distributing layouts throughout the book.
-
-Choose compositions according to chapter length, reading order, opening side, text density and image needs. Do not distribute parent pages mechanically.
-
-#### Building parent pages from a layout sample
-
-A layout sample (a template, a magazine or photobook spread, a mood board) supplies the **visual language**: grid logic, image proportions, type hierarchy, colour and white space. It does **not** supply the book's content structure. The typical failure is to reproduce the sample's demo spreads one for one, with their demo copy and caption-sized text areas, as the parent set. The parents then have no slot for chapter numbers or titles, no threaded body frames and no capacity for the real text, so every child page fills up with ad-hoc frames and the visual language is lost.
-
-Build the parents from the manuscript's content model instead:
-
-1. **Inventory the content.** List the text roles: chapter number, chapter title, opening matter such as cross-references or epigraphs, section headings, subheadings, body, verse or list labels, notes, captions, running labels and folios. Measure each chapter: characters or composed lines, number of subheadings, whether it has opening matter, notes or images.
-2. **Estimate capacity.** At the approved size and leading, work out the lines per column and columns per page for each candidate grid, then how many spreads each chapter needs. Use the distribution of chapter lengths, not the average alone.
-3. **Derive the parent family from that.** Typical members are:
-   - chapter openers for both sides (verso and recto), so the title precedes the text whichever side the chapter starts on;
-   - continuation parents with and without subheadings;
-   - a denser parent and a lighter one, plus one- and multi-column variants, so the composition can follow the text length;
-   - an end-of-chapter or short-chapter variant where the length distribution needs it;
-   - back matter, treated separately.
-
-   Name parents by function ("Opener – verso", "Continuation – two columns with subheading"), not by the sample's mood words.
-4. **Give every parent its real slots.** Body frames use the book's body styles, column count and gutter, and are threaded across the spread in reading order. Chapter number and title slots use the [generated-text mechanisms](#generated-text-numbering-variables-and-cross-references--both-branches). Image frames carry proportion labels, and designer notes sit on a nonprinting notes layer. Replace the sample's demo copy with representative manuscript text in the real styles, so capacity and hierarchy are visible on the parent.
-5. **Adapt, do not import blindly.** Take from the sample only what fits the target document's approved geometry, styles, language, composer and baseline grid. Do not carry over its sections, page numbering, default language, CJK settings, grid or unused swatches and styles.
-6. **Test before distributing.** Fill each parent with the longest and shortest real chapters that would use it. Check overset and underfill, title-before-text order, heading-with-text and image/caption fit. Show the proposed family to the user (list plus rendered previews) and get the visual direction confirmed before applying it throughout the book.
-
-#### Parent-page preparation
-
-Complete the [nonprinting instruction-frame setup](#nonprinting-instructions-during-parent-page-creation) during parent construction or immediately afterwards, before applying the parent across the book. Check each parent for exact duplicate objects stacked on top of each other, for unthreaded body frames that should be threaded, and for body frames that cross the spine where the design does not intend it.
-
-#### Parent-page variety
-
-Inspect the actual sequence of spreads before and after layout changes. **Adjacent spreads must not repeat the same editorial composition unless the user explicitly approves it.**
-
-Compare visible text/image arrangements, not only parent-page names. Duplicating or renaming a parent does not resolve visual repetition. Evaluate a facing spread as a composition; matching left and right parent components within one spread are not themselves an adjacent-spread repetition.
-
-This rule does not require academic body pages to alternate their ordinary parent layouts. A consistent text-only treatment for back matter may be agreed separately with the user.
-
-#### Page-level adaptation
-
-Page-level text frames may be resized, overridden, merged or rethreaded within the authorized scope. They do not have to reproduce the parent-page geometry exactly.
-
-Preserve text, reading order and intended styles. Prefer a page-level change when modifying shared parent artwork would affect unrelated pages. Do not delete text to make a composition fit. Recompose and verify the affected stories after every structural adjustment.
-
-#### Chapter openings
-
-Use actual source titles and structural markers. Where appropriate, combine the chapter number with its title, for example **2 The Benefits of Wisdom**, rather than generating a generic title from the number alone. Do not invent or rewrite a title. Produce the number, any large display numeral and the running or "continued" labels with the [generated-text mechanisms](#generated-text-numbering-variables-and-cross-references--both-branches) rather than typing them on each opener. A display numeral that must fit a particular composition gets a named layout-variant style, not a per-chapter style.
-
-Choose an opening composition that places the title before the first body text. Adapt the left- or right-hand opening, move the opening or leave an area empty within the authorized scope. Never begin a chapter on one page and place its opening title on the next page after that text.
-
-Do not force recto starts or insert chapter-opening blank pages unless the user requests that convention. Retain the existing recommendation for a right-hand title page.
-
-#### Hanging headings and labels
-
-Prefer hanging chapter numerals, verse numbers, list labels and suitable headings outside the body alignment line where the composition permits.
-
-Keep them within the approved safe area and clear of the binding edge, neighbouring text and trim hazards. Do not change locked margins or force long headings into a hanging arrangement that damages readability.
-
-For verse numbers, use an agreed smaller size, raised position and lighter colour. Keep each number attached to its verse and check multi-digit labels. Choose values for the actual font and layout; do not reuse fixed measurements from another book.
-
-#### Back-matter composition
-
-An index, translation-notes section or appendix may use a separate text-focused layout without an illustrated editorial parent.
-
-Propose one, two or three columns according to the actual text measure, font size, entry lengths and hierarchy. Do not choose a column count from the section name alone. Explain alternatives before making a structural change that has not already been authorized.
-
-#### Illustration planning
-
-For illustrated work, report:
-
-- active image placements, with page locations and approximate proportions;
-- estimated unique assets, accounting for intentional reuse;
-- placed images and empty placeholders.
-
-Count inherited and overridden instances only once. Exclude unused parent artwork and non-image decorative objects. Recalculate after changes to composition or back-matter treatment. A placement count is not automatically the number of distinct illustrations the user must obtain.
+Show hidden characters. Tell paragraph boundaries fro…2255 tokens truncated…ces only once. Exclude unused parent artwork and non-image decorative objects. Recalculate after changes to composition or back-matter treatment. A placement count is not automatically the number of distinct illustrations the user must obtain.
 
 ### Shared spacing workflow — both branches
 
@@ -509,6 +418,8 @@ Count, and report as numbers, the text ranges whose language tag differs from th
 Successful script execution does not prove correct composition. Inspect representative rendered pages and every identified problem area. State the extent of sampling; do not describe sampled checks as a whole-book visual pass.
 
 **Contents page:** do not recheck contents references after every edit. When the user asks for a PDF export, says editing is finished, or the work is clearly nearly done, remind them that pagination may have moved and check every contents entry against the final page labels, including Roman/Arabic numbering. Correct wrong entries within the current mode, then recompose and recheck if the correction itself moves pages; in Review mode, report them. If there is no contents page, say the check does not apply. If the user asks to fix contents numbers mid-edit, explain that checking at the end is more reliable, but if they insist, do it now and recheck at the end.
+
+For a reusable read-only pagination check, use [references/toc-audit.md](references/toc-audit.md) and `scripts/audit_toc.py` with an explicit current composed-page snapshot and physical-page scope. Preserve printed labels separately from physical positions, and report unresolved or duplicate-title cases without guessing. This checker does not authorize or perform TOC updates.
 
 **Print deliverables:** for a printed book, also run the checks in [references/print-pdf.md](references/print-pdf.md).
 

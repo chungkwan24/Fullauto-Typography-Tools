@@ -18,3 +18,5 @@ node tests/editor.test.cjs
 ```
 
 The Windows COM scripts have a separate unit suite and a live probe. See [com/README.md](com/README.md) for setup, commands and the distinction between unit tests and live application verification.
+
+For a read-only TOC/page snapshot, `uxp-dev/collect_toc_snapshot.js` is an optional native UXP capture helper. See the [TOC audit guide](../latin-book-typography/references/toc-audit.md) for explicit document/range guards, private output and validation limits. It does not add an MCP tool or update the TOC.
