@@ -101,7 +101,7 @@ After each trial: read the recomposed lines; confirm the defect is gone; check f
 
 A local tracking value is tuned to one set of line breaks. Changing a heading's wording or size, a frame's width or height, a margin, an image position or a single repaired character upstream re-breaks the lines, and the value then tightens text that no longer needs it. So:
 
-- Kerning mode, hyphenation, keep options and justification limits are style-level and go in early.
+- Kerning mode, hyphenation, keep options and justification limits are style-level and go in early. Apply the [Keep Options and GREP first solution](line-break-prevention.md): Start/End keeps of 2/2 lines and paragraph-end No Break GREP protection before considering local tracking.
 - Local tracking and pair kerning wait for the layout freeze described in SKILL.md, and run front to back within each story.
 - After any post-freeze change, re-audit every ledger entry from the first changed line to the end of the story; restore entries whose defect is gone before adding anything new.
 - Heading pair kerning waits until the heading's text, size and line breaks are final.
