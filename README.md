@@ -3,7 +3,7 @@
 A set of tools for connecting an agent to Adobe InDesign, with macOS routes and a Windows COM route. See each route's documented validation scope.\
 Adobe UXP Developer Tools connecting route included in InDesign-Bridge; recommended.
 
-A skill reviews and refines the typography of Latin-script books (English, French, German, Latin, and other languages written in the Latin alphabet) the way a careful typesetter would. It works on the real document, follows your house rules, and logs every change it makes.
+A skill establishes paragraph-level typography settings, reviews composed pages, and refines the typography of Latin-script books (English, French, German, Latin, and other languages written in the Latin alphabet) the way a careful typesetter would. It works on the real document, follows your house rules, and logs every change it makes.
 
 Skill folder: [`latin-book-typography/`](latin-book-typography/)\
 Indesign-Bridge-folder： [`indesign-bridge`](indesign-bridge/)
@@ -23,6 +23,8 @@ What makes it different from a generic "check my layout" prompt:
 
 - **Approved body-text settings stay locked.** The skill records the body font, size, leading, indents, and paragraph spacing before editing. It uses permitted adjustments such as hyphenation, spacing, and pagination.
 - **It does not rewrite your text.** Wording, spelling, names and numbers stay as they are. Only clearly accidental punctuation, whitespace and line-break faults are repaired, and each repair is logged with its location and before/after value.
+- **Systematic settings come first.** Academic final-publication body text, or an explicit justification request, uses the justified preset. Flush-left book body text uses a separate preset. Both work through role-based Paragraph Styles, before local repairs.
+- **Prevention precedes tracking.** Start/End keeps of two lines address widows and orphans; a No Break character style applied through a paragraph-end GREP Style binds the final two words to reduce runts. Protected-term rules handle approved names and phrases. Every change is checked for reflow and overset.
 - **Spacing decisions come from your actual font.** A bundled script measures the font file to choose the kerning mode and to set how far tracking may move in each direction. Local fixes stay inside that budget, so a tightly fitted serif is treated more carefully than an open sans.
 - **Review comes first.** Unless you ask for edits, it only inspects and reports, giving the page, the text range, the evidence and the proposed fix for each problem.
 - **The report identifies checks that could not be completed.** It gives the reason, such as missing fonts, a PDF without its source document, or a connection that cannot inspect the composed layout.
@@ -31,13 +33,43 @@ What makes it different from a generic "check my layout" prompt:
 
 ![Runt, widow and orphan, each removed with −4/1000 em tracking](assets/demo/demo.gif)
 
-Three defects and the kind of fix the skill makes for each:
+This demo shows the final tracking refinement, after paragraph settings and prevention have been checked. Tracking is reserved for defects that remain; it is not the first remedy.
+
+Three defects illustrated in the demo:
 
 1. **Runt** – one word alone on the last line of a paragraph. Tracking of −4/1000 em on the paragraph pulls the word back up.
 2. **Widow** – the last line of a paragraph alone at the top of the next page. Tightening an earlier paragraph saves one line, and the widow rejoins its paragraph.
 3. **Orphan** – the first line of a paragraph alone at the foot of a page. Saving a line higher up the page lifts the paragraph's second line up to join it, so two lines stand before the page turn.
 
 
+
+## Paragraph presets and prevention
+
+The skill has **Academic** and **Aesthetic** purpose branches. Academic final-publication body text defaults to justification with the last line left aligned; Aesthetic body text follows the user’s direction and otherwise defaults to flush left. An explicit alignment request takes precedence. These are house starting points, applied only within the authorized editing scope and without overriding locked specifications.
+
+| Setting | Justified body | Flush-left book body |
+| --- | --- | --- |
+| Composer | Adobe Paragraph Composer | Adobe Single-line Composer |
+| Word spacing, min / desired / max | 80–85 / 100 / 115–120% | 100 / 100 / 100% |
+| Letter spacing, min / desired / max | −3 / 0 / 3% | 0 / 0 / 0% |
+| Glyph scaling, min / desired / max | 98 / 100 / 102% | 100 / 100 / 100% |
+| Minimum word length for hyphenation | 6–7 letters | 7–8 letters |
+| Letters before / after a hyphen | 3 / 3 | 3–4 / 3 |
+| Consecutive hyphen limit | 2 | 1–2 |
+| Rag control | Better Spacing ↔ Fewer Hyphens slider; begin at the midpoint | Enable Balance Ragged Lines; choose the Hyphenation Zone for the actual column width |
+
+For an unconfigured justified style, start with word spacing at **85 / 100 / 115%** and widen the range only after inspecting the composition. Both presets disable hyphenation of capitalized words, the last word, and across columns. Narrow columns need different visual trials from wide book columns. See the [complete paragraph presets](latin-book-typography/references/paragraph-presets.md) for zone ranges, slider guidance and trial procedures.
+
+**First solution for widows, orphans and runts:**
+
+1. In the body Paragraph Style’s Keep Options, enable Keep Lines Together at the start/end, with **Start: 2; End: 2**.
+2. Create a Character Style with only **No Break** enabled, then apply it through a body Paragraph Style GREP rule to the final two words: `\S+\s+\S+$`. Inspect whitespace and intentional-break matches; a constrained ordinary-space variant is documented in the guide.
+3. Add protected-name or fixed-term rules only for the agreed terms. For words that may wrap at phrase spaces but must not hyphenate internally, use an appropriate dictionary exception or an authorized leading discretionary hyphen.
+4. Recompose and check the actual pages for overset, loose lines, rag gaps and pagination changes. Resolve permitted structural remedies before the final tracking pass.
+
+No Break spans must fit the column. A successful rule match does not guarantee good composition. See [line-break prevention](latin-book-typography/references/line-break-prevention.md) for GREP alternatives, dictionary scope, invisible-character logging and verification.
+
+These additions are skill instructions and reference guidance. They do not add an automatic preset script or new MCP tools. The current MCP bridge supports inspection and guarded tracking edits; Paragraph Style and GREP setup requires an authorized native JSX/UXP/COM route or manual configuration. The new presets and prevention rules have not yet been qualified in a live InDesign session.
 
 ## 3. What it is for, and which software it supports
 
@@ -147,8 +179,8 @@ I've finished editing. Check the contents page and the page numbering before I e
 
 1. **Intake.** On a new project it asks its questions in one message: academic or design-led, digital PDF or printed book, facing pages, and whether to review, edit a working copy or edit the file itself.
 2. **Baseline.** It records the approved body specifications and leaves them alone from then on.
-3. **Audit.** It inspects the composed pages and lists each problem with its page, text range, evidence and proposed fix.
-4. **Edit (only if you ask).** Text repairs come first, then spacing. Local spacing fixes are made last, once the wording, headings, frames and page count are settled, because each of those changes reflows the lines a fix was tuned for.
+3. **Audit.** It checks the selected paragraph preset, Keep Options, GREP protection and actual composed pages, then lists each problem with its page, text range, evidence and proposed fix.
+4. **Edit (only if you ask).** Repair authorized text faults, establish the permitted paragraph preset and style-based prevention, then recompose and inspect. Resolve permitted pagination and geometry changes before the layout freeze. Whole-line tracking is the final refinement for residual defects, once wording, headings, frames and page-count decisions are settled.
 5. **Delivery.** In Review mode, you receive a findings report. In Edit mode, you receive the edited document, a change log, and a status report covering applied changes, completed checks, and items for your review.
 
 **Modes.** *Review* (the default) never changes the document. *Edit* changes only what you authorised. *Pause* stops all changes until you resume. Installing or discussing the skill never starts editing.
